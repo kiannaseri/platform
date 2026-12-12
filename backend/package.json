@@ -1,0 +1,55 @@
+{
+  "name": "tshop-management-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "data:build": "tsx src/scripts/buildTshopData.ts",
+    "storage:restore": "node dist/scripts/restoreStorageBackup.js",
+    "build": "tsc",
+    "test:conversation": "npm run build && node --test dist/ai/conversationStore.test.js dist/ai/executiveAdvisor.test.js",
+    "test:workspace": "npm run build && node --env-file=.env.test --test dist/services/analyticsWorkspace.test.js dist/services/storageBackup.test.js dist/analytics/forecastEvaluation.test.js dist/analytics/kpiProvenance.test.js dist/ai/agentJobQueue.test.js",
+    "test:management": "npm run build && node --env-file=.env.test --test dist/services/managementIntelligence.test.js dist/services/externalContextSync.test.js",
+    "test:sources": "npm run build && node --env-file=.env.test --test dist/services/sourceSchemaRegistry.test.js",
+    "test:followups": "npm run build && node --env-file=.env.test --test dist/ai/calculationExplanation.test.js",
+    "test:access": "npm run build && node --env-file=.env.test --test dist/ai/aiAccessRegression.test.js dist/ai/dataReadLease.test.js dist/ai/pageContext.test.js dist/ai/agentCoverage.test.js dist/ai/commentEvidence.test.js dist/ai/responseExecution.test.js",
+    "test:all": "npm test && npm run test:workspace && npm run test:management && npm run test:sources && npm run test:followups && npm run test:access",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --env-file=.env.test --test dist/ai/assistantOrchestrator.test.js dist/ai/assistantToolLoop.test.js dist/ai/assistantTools.test.js dist/ai/automatedAnalysisEngine.test.js dist/ai/numericVerifier.test.js dist/ai/conversationState.test.js dist/ai/toolProvider.test.js dist/analytics/assistantSemanticCatalog.test.js dist/governance/dataOverrides.test.js dist/ai/conversationStore.test.js dist/ai/executiveAdvisor.test.js dist/analytics/aiCompositeAnalysisPlanner.test.js dist/analytics/aiDataQueryPlanner.test.js dist/scripts/pnlSummaryParser.test.js dist/scripts/buildTshopData.partial.test.js dist/analytics/analysisQuestionRouter.test.js dist/analytics/platformQuestionAgent.test.js dist/analytics/forecastQuestionAgent.test.js dist/analytics/domainSemanticAgent.test.js dist/analytics/semanticMeasureAgent.test.js dist/analytics/aiFormulaPlanner.test.js dist/analytics/agentReportQuery.test.js dist/governance/dataGovernance.test.js dist/governance/governanceRepository.test.js dist/services/tshopSourceValidation.test.js dist/ai/agentRegistry.test.js dist/ai/agentOperations.test.js dist/ai/commentAutomation.test.js dist/ai/analysisLifecycle.test.js dist/ai/openAiReadiness.test.js dist/security/authorization.test.js dist/security/analyticsAccess.test.js dist/middleware/corsPolicy.test.js dist/middleware/windowsTunnel.test.js dist/services/tshopSyncScheduler.test.js dist/ai/groundedAnalysis.test.js dist/ai/providerFactory.test.js dist/ai/providerHealth.test.js dist/ai/openAiCompatibleProvider.test.js dist/ai/analysisAgent.test.js dist/ai/analysisBootstrap.test.js dist/ai/dataChangeEvents.test.js dist/ai/managementDataWatcher.test.js dist/data-import/importCore.test.js dist/data-import/fileParser.test.js dist/analytics/snapshot.test.js dist/analytics/presentation.test.js dist/analytics/scenario.test.js dist/analytics/dataHealth.test.js dist/analytics/tshopManagement.test.js dist/analytics/tshopSales.test.js dist/analytics/salesScorecards.test.js dist/analytics/tshopInsights.test.js dist/reports/executiveReport.test.js dist/lib/forecastMath.test.js dist/market/monitor.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@google/genai": "^2.21.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.0.1",
+    "chokidar": "^5.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.6.2",
+    "jalaali-js": "^2.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "undici": "^7.30.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.1.2",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

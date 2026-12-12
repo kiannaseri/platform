@@ -1,0 +1,19 @@
+{
+  "product": "TeaShop",
+  "target": "Windows Server x64",
+  "nodeMajor": 22,
+  "windowsBaseline": "139b204e9b8955c1006f1b2f8e7c5dcfdef2509d",
+  "renderReference": "7568adb8dce4aa90dd8280b8d9ce2cd4100b1710",
+  "dataVersion": "2026-12-08T12:08:30.516Z",
+  "rows": {
+    "sales_lines": 51214,
+    "targets": 347,
+    "club_lines": 14836,
+    "club_invoices": 8080,
+    "receivables": 123,
+    "pnl_summary": 105,
+    "pnl_detail": 6760
+  },
+  "productionPackages": 241,
+  "initialBackupId": "initial"
+}

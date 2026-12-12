@@ -1,0 +1,29 @@
+@font-face {
+  font-family: "Yekan Bakh FaNum";
+  src: url("/fonts/YekanBakhFaNum-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Yekan Bakh FaNum", Tahoma, Arial, sans-serif;
+  font-synthesis: weight;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.spin {
+  animation: ssap-spin 0.8s linear infinite;
+}
+
+@keyframes ssap-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
