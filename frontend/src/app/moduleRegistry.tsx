@@ -15,6 +15,7 @@ const pages: Record<string, LazyExoticComponent<ComponentType>> = {
   "sales-scorecards": lazy(() => import("../pages/sales/SalesScorecardsPage")),
   "horeca-customers": lazy(() => import("../pages/customers/HorecaCustomersPage")),
   "customer-club": lazy(() => import("../pages/customers/CustomerClubPage")),
+  stock: lazy(() => import("../pages/stock/StockPage")),
   receivables: lazy(() => import("../pages/receivables/ReceivablesPage")),
   pnl: lazy(() => import("../pages/pnl/PnlPage")),
   alerts: lazy(() => import("../pages/alerts/AlertsPage")),

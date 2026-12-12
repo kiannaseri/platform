@@ -8,14 +8,15 @@ export default function SalesTargetComboChart({ rows }: { rows: ComboRow[] }) {
   const data = [...rows].sort((a, b) => b.netAmount - a.netAmount).slice(0, 10);
   const option = {
     textStyle: baseTextStyle,
-    grid: { top: 48, right: 54, bottom: 78, left: 62 },
+    grid: { top: 56, right: 118, bottom: 78, left: 62 },
     legend: { top: 0, data: ["فروش ریالی", "فروش تعدادی", "تعداد فاکتور", "تحقق تارگت"], textStyle: { ...baseTextStyle, fontSize: 12 } },
     tooltip: { trigger: "axis", ...tooltipCommon },
     xAxis: { type: "category", data: data.map((row) => row.name), ...axisCommon, axisLabel: { ...axisCommon.axisLabel, rotate: 25, width: 95, overflow: "truncate" } },
     yAxis: [
       { type: "value", ...axisCommon, axisLabel: { ...axisCommon.axisLabel, formatter: formatCompactRial } },
-      { type: "value", ...axisCommon, splitLine: { show: false }, axisLabel: { ...axisCommon.axisLabel, formatter: formatInt } },
-      { type: "value", min: 0, ...axisCommon, splitLine: { show: false }, axisLabel: { ...axisCommon.axisLabel, formatter: formatPercent } },
+      { type: "value", name: "تعداد", position: "right", ...axisCommon, splitLine: { show: false }, axisLabel: { ...axisCommon.axisLabel, formatter: formatInt } },
+      // محور درصد کنار محور تعداد جابه‌جا می‌شود؛ قبلاً هر دو روی هم سمت راست رسم می‌شدند و برچسب‌ها قاطی می‌شد.
+      { type: "value", name: "تحقق", position: "right", offset: 58, min: 0, ...axisCommon, splitLine: { show: false }, axisLine: { show: true }, axisLabel: { ...axisCommon.axisLabel, formatter: formatPercent } },
     ],
     series: [
       { name: "فروش ریالی", type: "bar", data: data.map((row) => row.netAmount), itemStyle: { color: "#006060", borderRadius: [4, 4, 0, 0] }, barMaxWidth: 24 },

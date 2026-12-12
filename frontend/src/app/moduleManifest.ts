@@ -20,6 +20,7 @@ export const moduleManifest: readonly ModuleManifestItem[] = Object.freeze([
   { id: "sales-scorecards", label: "کارنامه امتیاز فروش", path: "/sales-scorecards", status: "active", description: "امتیاز تعدادی، ریالی و جذب مشتری در برابر تارگت و سابقه فروش" },
   { id: "horeca-customers", label: "وضعیت مشتریان هورکا", path: "/customers-horeca", section: "مشتریان و وفاداری", status: "active", description: "فعال، غیرفعال و پایان‌کار مشتریان کانال هورکا" },
   { id: "customer-club", label: "باشگاه مشتریان", path: "/customer-club", status: "active", description: "وفاداری، امتیاز، رده‌بندی و تحلیل LRFM" },
+  { id: "stock", label: "موجودی و انبارها", path: "/stock", section: "انبار و موجودی", status: "active", description: "روزهای پوشش، نقشه انبارها، رسوب، جابه‌جایی و ABC" },
   { id: "receivables", label: "مانده مطالبات", path: "/receivables", section: "مالی", status: "active", description: "مانده، سن بدهی و نرخ وصول" },
   { id: "pnl", label: "سود و زیان", path: "/pnl", requiredPermission: "pnl:read", status: "active", description: "صورت سود و زیان و حاشیه‌ها" },
   { id: "alerts", label: "هشدارها", path: "/alerts", section: "تحلیل و آینده‌نگری", status: "active", description: "هشدارهای اولویت‌دار و اقدام‌پذیر" },

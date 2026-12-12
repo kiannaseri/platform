@@ -1,3 +1,4 @@
+import { stockRouter } from "./routes/stock";
 import express from "express";
 import path from "node:path";
 import cors from "cors";
@@ -173,6 +174,7 @@ app.use("/api/data-health", requireAuth, requirePermission("data:read"), dataHea
 app.use("/api/scenario", requireAuth, requirePermission("pnl:read"), scenarioRouter);
 app.use("/api/reports", requireAuth, requirePermission("pnl:read"), reportsRouter);
 app.use("/api/management", requireAuth, requirePermission("dashboard:read"), managementRouter);
+app.use("/api/stock", requireAuth, requirePermission("dashboard:read"), stockRouter);
 app.use("/api/workspace", requireAuth, requirePermission("dashboard:read"), workspaceRouter);
 
 // روی هاست، فایل‌های استاتیک فرانت‌اند build‌شده هم از همین یک پردازش سرو
